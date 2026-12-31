@@ -20,6 +20,7 @@
             <span id="issue-line"></span>
             <nav class="mast-nav">
                 <a href="#board">积分榜</a>
+                <a href="#lineage">谱系</a>
                 <a href="#timeline">大事记</a>
                 <a href="#extra">场外</a>
                 <a href="#contribute">投稿</a>
@@ -79,6 +80,48 @@
             <p id="result-count" class="result-count"></p>
         </section>
 
+        <section id="lineage" class="wrap section lineage" aria-labelledby="lineage-title">
+            <div class="sec-head">
+                <h2 id="lineage-title">谱系图</h2>
+                <span id="lineage-count" class="lineage-count"></span>
+            </div>
+            <p class="lineage-intro">按时间轴查看启动器之间可证实的源流：横向越向右、纵向越向上派生越晚（纵向现在在最上方）。同名但另起炉灶重写的世代会拆成两个节点并以“重写”连接，例如 PCL 1 → PCL 2；在同一个仓库持续演进的版本（例如 HMCL 2.x → 3.x）仍保留为一个节点。点击或聚焦节点可查看维护分段与依据；详情默认在图下，也可开启“悬浮跟随”贴在节点旁。未查到公开传承证据的项目归入“独立 / 未明”并全部显示。</p>
+            <div class="lineage-toolbar">
+                <div id="lineage-families" class="lineage-families" role="tablist" aria-label="按主谱系筛选"></div>
+                <div class="lineage-view-actions">
+                    <button id="lineage-orientation-toggle" class="lineage-orientation-btn" type="button" aria-pressed="false" aria-controls="lineage-svg" title="切换为纵向时间轴：现在置顶、历史向下，并行分支各有独立列并按日期推进；再点恢复横向时间轴。"><span class="lineage-orientation-icon" aria-hidden="true">↕</span>纵向时间轴</button>
+                    <button id="lineage-follow-toggle" class="lineage-follow-btn" type="button" aria-pressed="false" aria-controls="lineage-detail" title="开启后，选中的启动器详情会浮在节点旁并跟随滚动；关闭则显示在图下方。"><span class="lineage-follow-track" aria-hidden="true"><span class="lineage-follow-knob"></span></span>悬浮跟随</button>
+                    <div class="lineage-export">
+                        <button id="lineage-export-toggle" class="lineage-orientation-btn" type="button" aria-expanded="false" aria-controls="lineage-export-menu">导出大图 <span aria-hidden="true">▾</span></button>
+                        <div id="lineage-export-menu" class="lineage-export-menu" role="menu" hidden>
+                            <button type="button" role="menuitem" data-export-format="svg"><b>SVG 矢量图</b><small>完整画布 · 可无损放大</small></button>
+                            <button type="button" role="menuitem" data-export-format="png"><b>PNG 位图</b><small>完整画布 · 自动选择高分辨率</small></button>
+                        </div>
+                        <span id="lineage-export-status" class="lineage-export-status" role="status" aria-live="polite"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="lineage-legend" aria-label="谱系图图例">
+                <span><i class="lineage-key lineage-key--lineage"></i>直接传承（分支 / 重写 / 移植 / 继任）</span>
+                <span><i class="lineage-key lineage-key--component"></i>核心或局部代码复用</span>
+                <span><i class="lineage-key lineage-key--nominal"></i>名称续作（代码另起）</span>
+                <span><i class="lineage-key lineage-key--claimed"></i>自称 / 待核实</span>
+                <span><i class="lineage-key lineage-key--influence"></i>思路 / 设计借鉴（灰蓝节点，非代码谱系）</span>
+                <span><i class="lineage-compat-key">MMC</i>兼容 MMC 实例 / 格式（非谱系）</span>
+                <span><i class="lineage-node-key"></i>已收录</span>
+                <span><i class="lineage-node-key lineage-node-key--external"></i>库外上游 / 早期世代</span>
+                <span><i class="lineage-life-key"></i>维护中（家族色深线）</span>
+                <span><i class="lineage-life-key lineage-life-key--dormant"></i>中途停更后又恢复的空窗（灰线）</span>
+                <span><i class="lineage-now-key"></i>至今仍在维护</span>
+                <span><i class="lineage-end-key"></i>已结束维护（终止方块）</span>
+            </div>
+            <div class="lineage-scroll" tabindex="0" aria-label="谱系时间线，可横向滚动">
+                <svg id="lineage-svg" class="lineage-chart" role="group" aria-label="启动器谱系时间线"></svg>
+            </div>
+            <div id="lineage-detail" class="lineage-detail" aria-live="polite"></div>
+            <p class="lineage-footnote">横向是时间轴：从过去向右、现在在右；<b>纵向就是把这套正确的横向绘制方法转置：横向的每一行变成纵向的独立列，横向每个时间点的位置则从横坐标变成纵向高度；时间轴由旧→新向左→右转为旧→新向下→上（现在置顶）。家族顺序、DFS 行序、父子直角分支、分段生命线都与横向一一对应。</b>因此 PCL 2 的横线可以真正向右分出 PCL 社区版、PCL.Neo、PCL.Nova、PCL.Mac 等所有并行分支；每条并行支系各占自己的列，随真实日期在自己的列向上生长，不再把并行版本塞进同一时刻轴或压成先后代。<b>生命线颜色表示维护状态：有维护记录的区间用该家族的深色线；只有中途停更、后来又恢复的项目，两段深色维护线之间才画灰线；已结束维护的项目深色线到期就停止，并在终点放一个同色小方块；仍在维护的项目末端是实心圆点</b>（圆点横向落在“右端至今”线上、纵向落在顶部“至今”线上，终止方块落在实际结束日期处）。日期通常取仓库创建日期（无公开仓库者取首次公开日期），史料只精确到年或月时按该精度显示；每个节点内也直接标出维护起止，分段项目显示多段，未知写“终点不详 / 起止不详”。灰蓝节点与灰色点线只表示“思路 / 设计借鉴”，不代表代码亲缘。</p>
+        </section>
+
         <div class="wrap cols">
             <section id="timeline" class="section">
                 <div class="sec-head">
@@ -125,6 +168,7 @@
         </div>
     </dialog>
 
+    <script src="data/lineage.js"></script>
     <script src="assets/app.js"></script>
 </body>
 
