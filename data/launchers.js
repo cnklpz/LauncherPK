@@ -542,6 +542,24 @@ const db_launchers = [
         note: "MultiMC 系多实例启动器，海外社区主流选择之一。",
         reference: []
     },
+        {
+        name: "Luna Launcher",
+        group: "desktop",
+        dev: "AndreaFrederica",
+        url: "https://lunalauncher.sirrus.cc",
+        repo: "AndreaFrederica/LunaLauncher",
+        state: "active",
+        download: "ok",
+        platforms: ["windows", "macos", "linux"],
+        license: "GPL-3.0",
+        lang: "C++",
+        features: [],
+        createdAt: "2025/10/17",
+        updatedAt: "2026/12/31",
+        downloadLog: [],
+        note: "MultiMC 系多实例启动器，国人修改 添加PCL下载引擎。",
+        reference: []
+    },
     {
         name: "WonderLab",
         group: "desktop",
